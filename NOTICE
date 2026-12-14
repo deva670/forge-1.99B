@@ -1,0 +1,20 @@
+torchcast-decision-4b v1.3
+Copyright 2026 Torchcast AI
+
+The torchcast-decision-4b v1.3 model weights are licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Derived from Qwen/Qwen3.5-4B, revision 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a, Copyright 2026 Alibaba Cloud,
+licensed under the Apache License, Version 2.0 (see LICENSE-qwen-Apache-2.0).
+
+Modifications: the weights were updated by fine-tuning; the parameter layout, tokenizer and chat template are unchanged.
+Within a prompt the full-attention layers attend to every prompt token (no causal mask; decision_config.json
+attention_mode "noncausal_full_attention"); the linear-attention layers are unchanged.
+Decisions are read from the option-letter logits in one forward pass by the bundled torchcast_decision package
+(choice lists with more than 26 options are decided in a few passes over groups of options).
+decision_config.json stores the serving settings: T = 0.9 for every question type (choice, yes/no, score), and a yes/no commit floor of
+0.801 (a yes/no probability whose max(P, 1 - P) is below 0.801 is moved to 0.801 on its own side; the answer does not
+change). Prompts longer than 16,384 tokens keep the head and the tail of the state around a "..." line.
+Triton kernel selection for the linear-attention kernels is pinned (torchcast_decision/_pin_triton.py) so that
+repeated runs on the same GPU type give identical probabilities from a cold or a warm cache.
+
+No affiliation with or endorsement by Qwen or Alibaba Cloud is implied.

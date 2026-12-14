@@ -1,0 +1,26 @@
+{
+  "name": "forge-1.99B-fast",
+  "job": "65181847_2",
+  "parent": "bf603844ae388c22f5612d78d47988f62821c4728f792cd4848d1d4887c94ba4",
+  "source": "65180539_3",
+  "base": "492bfb19662f3c6e601cc9c4bd2911ac95609ed4",
+  "parameters": {
+    "power": 0.4,
+    "bonus": 0.5
+  },
+  "adjust": {
+    "power": 1.0,
+    "bonus": 0.0
+  },
+  "count": 1990677184,
+  "vocab": 65536,
+  "threshold": 0.0,
+  "fast": [
+    true,
+    false,
+    true,
+    "all",
+    "reverse"
+  ],
+  "kernels": true
+}
