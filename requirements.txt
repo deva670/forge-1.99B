@@ -1,0 +1,10 @@
+# Exact versions used for the reported measurements (Python 3.12.15, CUDA 12.1, one A100 PCIe 40 GB)
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+triton==3.9.0
+transformers==5.18.0
+safetensors==0.8.0
+tokenizers==0.23.3
+flash-linear-attention==0.6.0
+causal-conv1d==1.7.0
+numpy==2.5.5

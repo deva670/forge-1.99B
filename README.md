@@ -35,7 +35,7 @@ Measured with the pinned JevBench scorer (exact decisions, multiclass Brier, top
 
 ## Usage
 
-Requires Python 3.12, PyTorch 2.5.1 with CUDA 12.1, Transformers 5.18, accelerate 1.15, safetensors, flash-linear-attention, causal-conv1d, and Triton on a supported CUDA GPU.
+Requires Python 3.12 and a supported CUDA GPU. `requirements.txt` pins the exact versions used for the reported numbers (PyTorch 2.5.1+cu121, Triton 3.9.0, Transformers 5.18.0, flash-linear-attention 0.6.0, causal-conv1d 1.7.0). See `RUNNING.md` for the exact evaluation setup.
 
 ```sh
 python fetch_weights.py      # downloads the 3.98 GB decoder from the v1.0 release and verifies it
